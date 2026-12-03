@@ -62,3 +62,14 @@ jobs:
           path: ${{ runner.temp }}/trivy-sanitized.json
           retention-days: 7
           if-no-files-found: warn
+
+  python-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Report Python errors against existing baseline
+        uses: astral-sh/ruff-action@4919ec5cf1f49eff0871dbcea0da843445b837e6 # v3
+        with:
+          version: 0.12.12
+          args: 'check --select E9,F63,F7,F82 --output-format concise --exit-zero'
